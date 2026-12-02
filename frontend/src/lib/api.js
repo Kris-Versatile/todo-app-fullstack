@@ -2,13 +2,19 @@ const API_BASE_URL = (
     import.meta.env.VITE_API_BASE_URL || "http://localhost:3002"
 ).replace(/\/$/, "");
 
-export class ApiError extends Error {
-    constructor(message, status) {
-        super(message);
-        this.name = "ApiError";
-        this.status = status;
-    }
+if (!API_BASE_URL) {
+    throw new Error(
+        "VITE_API_BASE_URL is not configured."
+    );
 }
+
+// export class ApiError extends Error {
+//     constructor(message, status) {
+//         super(message);
+//         this.name = "ApiError";
+//         this.status = status;
+//     }
+// }
 
 export async function apiRequest(
     path,
