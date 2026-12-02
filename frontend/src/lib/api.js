@@ -8,13 +8,13 @@ if (!API_BASE_URL) {
     );
 }
 
-// export class ApiError extends Error {
-//     constructor(message, status) {
-//         super(message);
-//         this.name = "ApiError";
-//         this.status = status;
-//     }
-// }
+export class ApiError extends Error {
+    constructor(message, status) {
+        super(message);
+        this.name = "ApiError";
+        this.status = status;
+    }
+}
 
 export async function apiRequest(
     path,
